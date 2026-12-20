@@ -42,7 +42,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#000000);--alt:light-dark(#f5f5f7,#0d0d0f);--card:light-dark(#ffffff,#1c1c1e);--ink:light-dark(#1d1d1f,#f5f5f7);--mute:light-dark(#6e6e73,#a1a1a6);--line:light-dark(#d2d2d7,#38383a);--blue:light-dark(#0066cc,#2997ff);--ok:light-dark(#1d7a46,#4cd07d);--no:light-dark(#b3261e,#ff6961)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:64px}html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+html{scroll-padding-top:64px;scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:600;letter-spacing:-.025em;line-height:1.05;text-wrap:balance;margin:0}
 h2{font-size:clamp(34px,5.4vw,64px)}h3{font-size:21px;letter-spacing:-.01em;line-height:1.2}
@@ -322,36 +322,43 @@ form{background:var(--alt);border-radius:30px;padding:clamp(24px,3.5vw,40px);dis
 <section class="band contact" id="contact"><div class="wrap">
   <div data-rise>
     <h2>Let's talk.</h2>
-    <p class="lead">Email or WhatsApp. A real person replies within two business days.</p>
+    <p class="lead">Fill in the details, then send it from Gmail or WhatsApp. Your message opens ready to edit, and a real person replies within two business days.</p>
     <div class="direct">
       <div><span>Email</span><a href="mailto:hello@meritcreators.com">hello@meritcreators.com</a></div>
-      <div><span>WhatsApp</span><a href="https://wa.me/821065324411?text=Hi%20Merit%20Creators%2C%20" target="_blank" rel="noopener noreferrer">Message us</a></div>
+      <div><span>WhatsApp</span><a href="https://wa.me/821065324411" target="_blank" rel="noopener noreferrer">+82 10 6532 4411</a></div>
     </div>
   </div>
-  <div class="reach" data-rise>
-    <div class="rc" id="reachBrand">
-      <h3>I'm an AI tool startup</h3>
-      <p>Tell us your product, budget and timeline. We reply with a creator shortlist.</p>
-      <div class="ra"><a class="btn" href="mailto:hello@meritcreators.com?subject=Campaign%20inquiry&amp;body=Hi%20Merit%20Creators%2C%0A%0AAI%20tool%3A%0AWebsite%3A%0ACampaign%20budget%3A%0ATarget%20countries%3A%0ATimeline%3A%0A%0AThanks%2C%0A">Email us</a><a class="btn ghost" href="https://wa.me/821065324411?text=Hi%20Merit%20Creators%2C%20I%27d%20like%20to%20plan%20a%20YouTube%20creator%20campaign%20for%20our%20AI%20tool.%20Website%3A%20" target="_blank" rel="noopener noreferrer">WhatsApp</a></div>
-      <a class="gm" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hello@meritcreators.com&amp;su=Campaign%20inquiry&amp;body=Hi%20Merit%20Creators%2C%0A%0AAI%20tool%3A%0AWebsite%3A%0ACampaign%20budget%3A%0ATarget%20countries%3A%0ATimeline%3A%0A%0AThanks%2C%0A" target="_blank" rel="noopener noreferrer">Or open in Gmail</a>
+  <form id="form" novalidate data-rise>
+    <div class="seg" id="seg" role="group" aria-label="I am"><span class="knob"></span><button type="button" id="tBrand" aria-pressed="true">I'm an AI tool startup</button><button type="button" id="tCreator" aria-pressed="false">I'm a creator</button></div>
+    <div class="pair"><div class="f"><label for="name">Your name</label><input id="name" autocomplete="name" required></div><div class="f"><label for="company" id="companyL">Company</label><input id="company" autocomplete="organization"></div></div>
+    <div id="fBrand" class="grp">
+      <div class="pair"><div class="f"><label for="site">Website</label><input id="site" type="url" inputmode="url" placeholder="yourtool.ai" autocomplete="url"></div><div class="f"><label for="budget">Campaign budget</label><select id="budget" required><option value="" selected disabled>Choose a budget</option><option>Under $3,000</option><option>$3,000 – $10,000</option><option>$10,000 – $25,000</option><option>$25,000+</option><option>Not sure yet</option></select></div></div>
+      <div class="f"><label for="product">What does your AI tool do?</label><textarea id="product" rows="2" placeholder="One or two sentences"></textarea></div>
+      <div class="pair"><div class="f"><label for="goal">Main goal</label><select id="goal"><option value="" selected disabled>Choose a goal</option><option>Sign-ups or free trials</option><option>Paid customers</option><option>Awareness</option><option>Not sure yet</option></select></div><div class="f"><label for="timeline">When should videos go live?</label><select id="timeline"><option value="" selected disabled>Choose a timeline</option><option>Within a month</option><option>In 1–3 months</option><option>Later</option><option>Not sure yet</option></select></div></div>
+      <div class="f"><label for="countries">Target countries</label><input id="countries" placeholder="For example: United States, United Kingdom"></div>
     </div>
-    <div class="rc" id="reachCreator">
-      <h3>I'm a creator</h3>
-      <p>Send your channel, average views and rate. You keep your full quoted fee.</p>
-      <div class="ra"><a class="btn" href="mailto:hello@meritcreators.com?subject=Creator%20application&amp;body=Hi%20Merit%20Creators%2C%0A%0AYouTube%20channel%20URL%3A%0AAverage%20views%20%28last%2010%20videos%29%3A%0AMain%20audience%20countries%3A%0AContent%20niche%3A%0AYour%20rate%20per%20integration%3A%0A%0AThanks%2C%0A">Email us</a><a class="btn ghost" href="https://wa.me/821065324411?text=Hi%20Merit%20Creators%2C%20I%27m%20a%20YouTube%20creator%20interested%20in%20AI%20tool%20sponsorships.%20My%20channel%3A%20" target="_blank" rel="noopener noreferrer">WhatsApp</a></div>
-      <a class="gm" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hello@meritcreators.com&amp;su=Creator%20application&amp;body=Hi%20Merit%20Creators%2C%0A%0AYouTube%20channel%20URL%3A%0AAverage%20views%20%28last%2010%20videos%29%3A%0AMain%20audience%20countries%3A%0AContent%20niche%3A%0AYour%20rate%20per%20integration%3A%0A%0AThanks%2C%0A" target="_blank" rel="noopener noreferrer">Or open in Gmail</a>
+    <div id="fCreator" class="grp" hidden>
+      <div class="f"><label for="channel">YouTube channel</label><input id="channel" type="url" inputmode="url" placeholder="youtube.com/@yourchannel"></div>
+      <div class="pair"><div class="f"><label for="views">Average views (last 10 videos)</label><select id="views"><option value="" selected disabled>Choose a range</option><option>Under 10K</option><option>10K – 50K</option><option>50K – 200K</option><option>200K – 1M</option><option>1M+</option></select></div><div class="f"><label for="rate">Your rate per integration</label><input id="rate" placeholder="For example: $1,500"></div></div>
+      <div class="pair"><div class="f"><label for="niche">Content niche</label><input id="niche" placeholder="For example: AI tools, coding"></div><div class="f"><label for="audience">Main audience countries</label><input id="audience" placeholder="For example: US, UK, Canada"></div></div>
     </div>
-    <p class="consent">Buttons open your own email app or WhatsApp with a message ready to edit. Nothing is sent until you press send. See our <a href="/privacy">Privacy Policy</a>.</p>
-  </div>
+    <div class="f"><label for="note">Anything else? <span class="opt">(optional)</span></label><textarea id="note" rows="2"></textarea></div>
+    <p class="err" id="err" role="alert"></p>
+    <div class="sendrow">
+      <button class="btn" type="button" id="viaGmail"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 6.5A2.5 2.5 0 0 1 4.5 4h15A2.5 2.5 0 0 1 22 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 17.5zm2.3-.5L12 11.6 19.7 6zM20 7.8l-7.4 5.4a1 1 0 0 1-1.2 0L4 7.8v9.7c0 .3.2.5.5.5h15c.3 0 .5-.2.5-.5z"/></svg>Send via Gmail</button>
+      <button class="btn wa" type="button" id="viaWa"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg>Send via WhatsApp</button>
+    </div>
+    <p class="consent">Nothing is sent automatically. Gmail or WhatsApp opens with your message filled in, and you press send. Prefer another email app? <a href="mailto:hello@meritcreators.com" id="viaMail">Use your default mail app</a>. See our <a href="/privacy">Privacy Policy</a>.</p>
+  </form>
 </div></section>
 <style>
-.reach{display:grid;gap:16px}
-.rc{border-radius:24px;padding:clamp(22px,3vw,32px);display:grid;gap:12px;background:var(--glass)!important;-webkit-backdrop-filter:blur(20px) saturate(120%);backdrop-filter:blur(20px) saturate(120%);border:1px solid var(--glass-line);box-shadow:inset 0 1px 0 var(--glass-hi),var(--glass-shadow)}
-.rc h3{margin:0;font:600 22px/1.25 "Inter Tight",sans-serif}
-.rc p{margin:0;color:var(--mute)}
-.ra{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
-.ra .btn{background:var(--blue)}.ra .btn.ghost{background:transparent;color:var(--blue);box-shadow:inset 0 0 0 1px var(--glass-line)}
-.gm{font-size:14px;color:var(--mute);text-decoration:underline;text-underline-offset:3px;justify-self:start}
+.opt{color:var(--mute);font-weight:400}
+.sendrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sendrow .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;border:0;cursor:pointer;font:600 16px Inter,sans-serif;background:var(--blue);color:#fff}
+.sendrow .btn svg{width:20px;height:20px;flex:none}
+.sendrow .btn.wa{background:#1f9d55!important}
+.sendrow .btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(max-width:520px){.sendrow{grid-template-columns:minmax(0,1fr)}}
 </style>
 
 <style>
@@ -464,7 +471,7 @@ if (OLD[location.hash.slice(1)]) location.replace(OLD[location.hash.slice(1)]);
 
 /* ---------- smooth scroll ---------- */
 let lenis = null;
-if (!reduce && window.Lenis) {
+if (false && !reduce && window.Lenis) { /* disabled: native smooth scrolling is more reliable for in-page links */
   try {
     lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.95, smoothWheel: true });
     document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", e => {
@@ -593,7 +600,73 @@ requestAnimationFrame(frame);
 
 /* legal pages now live at /privacy, /terms and /standards */
 
-/* contact: plain email / WhatsApp links, no form processing */
+/* ---------- contact: build the message, open Gmail / WhatsApp / mail app (nothing is sent by the site) ---------- */
+const EMAIL = "hello@meritcreators.com", WA = "821065324411";
+let mode = "brand";
+const setMode = m => {
+  mode = m;
+  $("tBrand").setAttribute("aria-pressed", m === "brand"); $("tCreator").setAttribute("aria-pressed", m === "creator");
+  $("seg").classList.toggle("c", m === "creator");
+  $("fBrand").hidden = m !== "brand"; $("fCreator").hidden = m !== "creator";
+  $("companyL").textContent = m === "brand" ? "Company" : "Channel name";
+  $("err").textContent = "";
+  document.querySelectorAll("#form [aria-invalid]").forEach(x => x.removeAttribute("aria-invalid"));
+};
+$("tBrand").addEventListener("click", () => setMode("brand"));
+$("tCreator").addEventListener("click", () => setMode("creator"));
+document.querySelectorAll("[data-pick]").forEach(a => a.addEventListener("click", () => {
+  setMode(a.dataset.pick);
+  setTimeout(() => { try { $("name").focus({ preventScroll: true }); } catch (x) {} }, 1500);
+}));
+setMode("brand");
+document.querySelectorAll("#form input, #form select, #form textarea").forEach(x => x.addEventListener("input", () => x.removeAttribute("aria-invalid")));
+const v = id => $(id).value.trim();
+function build() {
+  const need = mode === "brand" ? [["name", "your name"], ["company", "company"], ["budget", "budget"]] : [["name", "your name"], ["channel", "YouTube channel"], ["views", "average views"]];
+  const bad = need.filter(([id]) => !v(id));
+  need.forEach(([id]) => bad.some(b => b[0] === id) ? $(id).setAttribute("aria-invalid", "true") : $(id).removeAttribute("aria-invalid"));
+  if (bad.length) { $("err").textContent = "Please add: " + bad.map(b => b[1]).join(", ") + "."; $(bad[0][0]).focus(); return null; }
+  $("err").textContent = "";
+  const L = [], add = (k, id) => { const x = v(id); if (x) L.push(k + ": " + x); };
+  let subject, intro;
+  if (mode === "brand") {
+    subject = "Campaign inquiry: " + v("company");
+    intro = "Hi Merit Creators,\n\nI'd like to plan a YouTube creator campaign for our AI tool.\n";
+    add("Name", "name"); add("Company", "company"); add("Website", "site"); add("Product", "product");
+    add("Budget", "budget"); add("Goal", "goal"); add("Timeline", "timeline"); add("Target countries", "countries");
+  } else {
+    subject = "Creator application: " + (v("company") || v("name"));
+    intro = "Hi Merit Creators,\n\nI'm a YouTube creator interested in AI tool sponsorships.\n";
+    add("Name", "name"); add("Channel name", "company"); add("Channel", "channel"); add("Average views", "views");
+    add("Rate per integration", "rate"); add("Niche", "niche"); add("Audience countries", "audience");
+  }
+  const note = v("note");
+  const body = intro + "\n" + L.join("\n") + (note ? "\n\n" + note : "") + "\n\nThanks,\n" + v("name");
+  return { subject, body };
+}
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const isAndroid = /Android/i.test(navigator.userAgent);
+const enc = encodeURIComponent;
+const openTab = url => { const w = window.open(url, "_blank"); if (w) { try { w.opener = null; } catch (x) {} } else location.href = url; };
+const mailtoUrl = m => "mailto:" + EMAIL + "?subject=" + enc(m.subject) + "&body=" + enc(m.body);
+$("viaGmail").addEventListener("click", () => {
+  const m = build(); if (!m) return;
+  if (isIOS) {
+    const t = Date.now();
+    location.href = "googlegmail:///co?to=" + enc(EMAIL) + "&subject=" + enc(m.subject) + "&body=" + enc(m.body);
+    setTimeout(() => { if (!document.hidden && Date.now() - t < 2500) location.href = mailtoUrl(m); }, 1200);
+  } else if (isAndroid) {
+    location.href = mailtoUrl(m);
+  } else {
+    openTab("https://mail.google.com/mail/?view=cm&fs=1&to=" + enc(EMAIL) + "&su=" + enc(m.subject) + "&body=" + enc(m.body));
+  }
+});
+$("viaWa").addEventListener("click", () => {
+  const m = build(); if (!m) return;
+  const url = "https://wa.me/" + WA + "?text=" + enc(m.body);
+  openTab(url);
+});
+$("viaMail").addEventListener("click", e => { const m = build(); if (!m) { e.preventDefault(); return; } $("viaMail").href = mailtoUrl(m); });
 }
 </script>
 </body>
