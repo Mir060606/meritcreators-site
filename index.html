@@ -146,7 +146,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);outline:none}
 .fine{margin-top:14px;font-size:13px;color:var(--dim)}
 .fine a{color:var(--mute);text-decoration:underline}
 @media(max-width:520px){.fields,.send{grid-template-columns:1fr}.seg button{font-size:14px}}
-.cal .calendly-inline-widget{min-width:280px;height:680px;border-radius:12px;overflow:hidden;margin-top:16px}
+.cal.has-cal{padding:0;background:#fff;border:0;overflow:hidden}
+.cal .calendly-inline-widget{min-width:280px;height:700px}
+@media(max-width:640px){.cal .calendly-inline-widget{height:1000px}}
 
 /* faq */
 .faq{max-width:820px;margin-top:40px}
@@ -189,7 +191,7 @@ footer a{color:var(--mute)}footer a:hover{color:var(--ink)}
       <a class="btn" href="#contact">Book a call</a>
       <a class="btn ghost" href="#how">How it works</a>
     </div>
-    <p class="note">Are you a creator? <a href="#contact" data-pick="creator">Apply here</a></p>
+    <p class="note">Are you a creator? <a href="#form" data-pick="creator">Apply here</a></p>
   </div>
 </section>
 
@@ -233,7 +235,7 @@ footer a{color:var(--mute)}footer a:hover{color:var(--ink)}
     <div data-rise>
       <p class="eyebrow">For creators</p>
       <h2>Sponsors from AI companies, without the chasing.</h2>
-      <div class="row" style="margin-top:36px"><a class="btn" href="#contact" data-pick="creator">Apply as a creator</a></div>
+      <div class="row" style="margin-top:36px"><a class="btn" href="#form" data-pick="creator">Apply as a creator</a></div>
     </div>
     <ul class="ticks" data-rise>
       <li>You keep your full fee</li>
@@ -256,16 +258,20 @@ footer a{color:var(--mute)}footer a:hover{color:var(--ink)}
 </section>
 
 <section id="contact">
-  <div class="wrap contact">
+  <div class="wrap">
+    <p class="eyebrow">Book a call</p>
+    <h2>Let's talk.</h2>
+    <p class="lead">A free 20-minute call about your product and which creators fit. Pick a time below.</p>
+    <div class="card callcard cal" id="cal">
+      <h3>Book a call</h3>
+      <p>Send two or three times that work for you. We confirm within one business day.</p>
+      <div class="row"><button class="btn" type="button" id="bookMail">Request by email</button><button class="btn wa" type="button" id="bookWa">WhatsApp</button></div>
+    </div>
+  </div>
+  <div class="wrap contact" style="margin-top:clamp(56px,8vw,96px)">
     <div>
-      <p class="eyebrow">Contact</p>
-      <h2>Let's talk.</h2>
-      <p class="lead">A free 20-minute call about your product and which creators fit.</p>
-      <div class="card callcard cal" id="cal">
-        <h3>Book a call</h3>
-        <p>Send two or three times that work for you. We confirm within one business day.</p>
-        <div class="row"><button class="btn" type="button" id="bookMail">Request by email</button><button class="btn wa" type="button" id="bookWa">WhatsApp</button></div>
-      </div>
+      <h3 style="font-size:clamp(26px,3vw,34px)">Prefer to write?</h3>
+      <p class="lead" style="font-size:18px">Send a short message. A real person replies within two business days.</p>
       <div class="ways"><a href="mailto:hello@meritcreators.com">hello@meritcreators.com</a><a href="https://wa.me/821065324411" target="_blank" rel="noopener">+82 10 6532 4411</a></div>
     </div>
     <form class="card" id="form" novalidate onsubmit="return false">
@@ -353,7 +359,8 @@ const callMsg = { subject: "Intro call request", body: "Hi Mir,\n\nI'd like to b
 $("bookMail").addEventListener("click", () => gmail(callMsg));
 $("bookWa").addEventListener("click", () => openTab("https://wa.me/" + WA + "?text=" + enc(callMsg.body)));
 if (CALENDLY_URL) {
-  $("cal").innerHTML = '<h3>Book a call</h3><div class="calendly-inline-widget" data-url="' + esc(CALENDLY_URL + (CALENDLY_URL.includes("?") ? "&" : "?") + "hide_gdpr_banner=1&background_color=111113&text_color=f5f5f7&primary_color=0a84ff") + '"></div>';
+  $("cal").classList.add("has-cal");
+  $("cal").innerHTML = '<div class="calendly-inline-widget" data-url="' + esc(CALENDLY_URL + (CALENDLY_URL.includes("?") ? "&" : "?") + "hide_gdpr_banner=1&background_color=111113&text_color=f5f5f7&primary_color=0a84ff") + '"></div>';
   const s = document.createElement("script"); s.src = "https://assets.calendly.com/assets/external/widget.js"; s.async = true; document.body.appendChild(s);
 }
 
